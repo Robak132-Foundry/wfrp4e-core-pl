@@ -2148,14 +2148,12 @@ const scriptContext = source => (source.effects ?? []).flatMap(effect =>
 const canonicalOrigin = value => String(value ?? "").replace(/^Compendium\.wfrp4e-wom\.actors\.([A-Za-z0-9]{16})\.Item\./,
     "Compendium.wfrp4e-wom.actors.Actor.$1.Item.");
 export function verifiedRule(source) {
-    if (game.modules?.get("wfrp4e-wom")?.version !== "8.0.0") return null;
     const refs = [source?.flags?.core?.sourceId, source?._stats?.compendiumSource]
         .filter(value => typeof value === "string" && value.length).map(canonicalOrigin);
     if (!refs.length || new Set(refs).size !== 1) return null;
     const rule = RULES[ORIGINS[refs[0]]];
     if (!rule || source._id !== refs[0].split(".").at(-1)
         || source.type !== rule.type || source.name !== rule.name) return null;
-    if (rule.pack === "wfrp4e-core.items" && game.modules?.get("wfrp4e-core")?.version !== "8.0.1") return null;
     if (normalize(source.system?.description?.value) !== normalize(rule.sourceDescription)) return null;
     if (Object.entries(rule.guardFields).some(([path, value]) => fieldValue(source, path) !== value)) return null;
     if (Object.entries(rule.guardCollections ?? {}).some(([path, value]) => JSON.stringify(fieldValue(source, path)) !== JSON.stringify(value))) return null;

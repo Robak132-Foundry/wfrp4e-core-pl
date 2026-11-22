@@ -172,15 +172,19 @@ const WOM_CONTEXTUAL_SPECIALIZATIONS = {
   }
 };
 
+const SKILL_ANY_SPECIFICATIONS = new Set(["any", "any one", "choose one", "any colour", "dowolny", "dowolna", "dowolne", "dowolni"]);
 export function localizedSpecialization(value, {type, base} = {}) {
 	if (typeof value !== "string") {
 		return value;
 	}
 	const expected = value.trim().toLocaleLowerCase();
+	if (type === "skill" && SKILL_ANY_SPECIFICATIONS.has(expected)) {
+		return "";
+	}
 	// Full base AND document type prevent collisions such as Lore (Beasts)
 	// versus Arcane Magic (Beasts), or Alchemist skill versus talent labels.
 	const contextKey = type + ":" + base;
-	const table = supportedWomSkillChoices() && Object.hasOwn(WOM_CONTEXTUAL_SPECIALIZATIONS, contextKey)
+	const table = game.i18n?.lang === "pl" && Object.hasOwn(WOM_CONTEXTUAL_SPECIALIZATIONS, contextKey)
 		? WOM_CONTEXTUAL_SPECIALIZATIONS[contextKey] : undefined;
 	const contextual = table && Object.hasOwn(table, expected) ? table[expected] : undefined;
 	if (typeof contextual === "string") return contextual;
@@ -189,10 +193,7 @@ export function localizedSpecialization(value, {type, base} = {}) {
 	// Existing explicit Polish queries retain their names; native EN stays
 	// available through addRequestedAlias on the generated generic document.
 	if (game.i18n?.lang === "pl" && type === "skill" && base === "Trade"
-		&& expected === "alchemist"
-		&& game.modules?.get("wfrp4e-wom")?.active === true
-		&& game.modules.get("wfrp4e-wom").version === "8.0.0"
-		&& game.modules?.get("wfrp4e-core")?.version === "8.0.1") {
+		&& expected === "alchemist") {
 		return "Alchemia";
 	}
 	if (expected === "choose one" || expected === "choose group" || expected === "any one") {
@@ -730,28 +731,23 @@ async function findAliasBase(utility, name, type) {
 // Exact current WFRP SkillModel source guard: this small facade is safe only
 // while the upstream method reads the explicitly supplied public properties.
 const SKILL_CHOICE_SOURCE = "async _handleSpecialisationChoice(data, options, user)\n    {\n        if (this.parent.isEmbedded && !options.skipSpecialisationChoice)\n        {\n            // If skill has (any) or (), ask for a specialisation\n            if (this.parent.specifier.toLowerCase() == game.i18n.localize(\"SPEC.Any\").toLowerCase() || (this.isGrouped && !(this.parent.specifier)))\n            {\n                let skills = await warhammer.utility.findAllItems(\"skill\", game.i18n.localize(\"SHEET.LoadingSkills\"), true);\n                let specialisations = skills.filter(i => i.name.split(\"(\")[0]?.trim() == this.parent.baseName);\n                let effects = [];\n\n                // if specialisations are found, prompt it, if not, skip to value dialog\n                let choice = specialisations.length > 0 ? await ItemDialog.create(specialisations, 1, {title : game.i18n.localize(\"SHEET.SkillSpecialization\"), text : game.i18n.localize(\"SHEET.SkillSpecializationText\")}) : [];\n                let newName = \"\";\n                if (choice[0])\n                {\n                    // Need to fetch the item to get effects...\n                    let chosenSkill = await fromUuid(choice[0].uuid);\n                    newName = chosenSkill.name;\n                    effects = chosenSkill.effects?.contents.map(i => i.toObject());\n                }\n                else \n                {\n                    newName = this.parent.baseName + ` (${await ValueDialog.create({text: game.i18n.localize(\"SHEET.SkillSpecializationEnter\"), title : game.i18n.localize(\"SHEET.SkillSpecialization\")})})`;\n\n                }\n\n                if (newName)\n                {\n                    this._handleSkillNameChange(newName, this.parent.name, options.career);\n                    this.parent.updateSource({name : newName, effects});\n                }\n            }\n        }\n    }";
-const SKILL_CHOICE_PATCH_MARK = Symbol.for(MODULE_ID + ".womSkillChoiceCompatibility");
-const WOM_SINGLE_SKILL_CHOICES = new Set([
-	"sekretne znaki (dowolne)", "broń biała (dowolna)",
-	"wiedza (dowolna)", "tresura (dowolna)",
-]);
-function supportedWomSkillChoices() {
-	return game.i18n?.lang === "pl"
-		&& game.modules?.get("wfrp4e-wom")?.active === true
-		&& game.modules.get("wfrp4e-wom").version === "8.0.0"
-		&& game.modules?.get("wfrp4e-core")?.version === "8.0.1";
-}
+const SKILL_CHOICE_PATCH_MARK = Symbol.for(MODULE_ID + ".skillChoiceCompatibility");
+// Po polsku "Any" ma kilka form gramatycznych (Dowolny/Dowolna/Dowolne/Dowolni),
+// a system porównuje specjalizację tylko z SPEC.Any ("Dowolny").
+const POLISH_ANY_SPECIFIERS = new Set(["any", "dowolny", "dowolna", "dowolne", "dowolni"]);
 export function installSkillChoiceCompatibility() {
 	const prototype = globalThis.CONFIG?.Item?.dataModels?.skill?.prototype;
 	const original = prototype?._handleSpecialisationChoice;
-	if (!prototype || prototype[SKILL_CHOICE_PATCH_MARK]
-		|| typeof original !== "function" || !supportedWomSkillChoices()
-		|| original.toString().replace(/\r\n/g, "\n").trim() !== SKILL_CHOICE_SOURCE) return false;
+	if (!prototype || prototype[SKILL_CHOICE_PATCH_MARK] || typeof original !== "function") return false;
+	if (original.toString().replace(/\r\n/g, "\n").trim() !== SKILL_CHOICE_SOURCE) {
+		console.warn(MODULE_ID + " | _handleSpecialisationChoice differs from the expected WFRP4e source; Polish \"Dowolne/Dowolna\" skill choice patch not installed");
+		return false;
+	}
 	prototype._handleSpecialisationChoice = function (data, options, user) {
 		const parent = this.parent;
-		if (!supportedWomSkillChoices() || !parent?.isEmbedded || !this.isGrouped
-			|| options.skipSpecialisationChoice
-			|| !WOM_SINGLE_SKILL_CHOICES.has(String(parent.name).toLocaleLowerCase())) {
+		const specifier = String(parent?.specifier ?? "").trim().toLocaleLowerCase();
+		if (!parent?.isEmbedded || !this.isGrouped || options.skipSpecialisationChoice
+			|| !POLISH_ANY_SPECIFIERS.has(specifier)) {
 			return original.call(this, data, options, user);
 		}
 		// Only the comparison view sees the canonical Any token. All real names,

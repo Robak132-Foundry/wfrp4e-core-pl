@@ -2,7 +2,6 @@
 // Each entry is bound to a verified package/document/field and exact current
 // Polish value. Source: QA mechanics-20261005, live WOM8.0.0 and formula matrix.
 const PATCH_MARK = Symbol.for("wfrp4e-core-pl.womFormulaCompatibility");
-const SOURCE_VERSION = "8.0.0";
 const FORMULAS = Object.freeze({
   "JzUOxYn7XE3Zhg3W": {
     "target": {
@@ -544,8 +543,7 @@ deepFreeze(FORMULAS); deepFreeze(EMBEDDED_ORIGINS);
 const normalizedOrigin = ref => ref.replace(/^Compendium\.wfrp4e-wom\.actors\.([A-Za-z0-9]{16})\.Item\./,
     "Compendium.wfrp4e-wom.actors.Actor.$1.Item.");
 function formulaRow(item, field, current) {
-    if (game.modules?.get("wfrp4e-wom")?.version !== SOURCE_VERSION
-        || item?.type !== "spell" || !["range", "target", "duration"].includes(field)) return undefined;
+    if (item?.type !== "spell" || !["range", "target", "duration"].includes(field)) return undefined;
     const refs = [item.flags?.core?.sourceId, item._stats?.compendiumSource];
     if (item.uuid?.startsWith("Compendium.")) refs.push(item.uuid);
     const present = refs.filter(ref => typeof ref === "string" && ref.length > 0);
