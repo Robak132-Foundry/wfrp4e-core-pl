@@ -98,7 +98,8 @@
     "modules/value-dialog-localization.js",
     "modules/effect-duration-localization.js",
     "modules/income-compatibility.js",
-    "modules/folder-compatibility.js"
+    "modules/folder-compatibility.js",
+    "modules/encumbrance-compatibility.js"
   ],
   "scripts": [
     "modules/initialization.js",
