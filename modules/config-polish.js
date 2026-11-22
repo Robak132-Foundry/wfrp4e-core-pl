@@ -694,12 +694,150 @@ function hookPrepareSystemItems() {
 		config["PrepareSystemItems"] = function(...args) {
 			const result = origPrepare.apply(this, args);
 			localizeSystemEffectsConfig();
+			localizeDynamicConfig();
 			return result;
 		};
 		config._wfrp4eCorePlPrepareHooked = true;
 	}
 }
 
+export function localizeDynamicConfig() {
+	const config = game.wfrp4e?.config;
+	if (!config) return;
+
+	// 1. Difficulties: repair hardcoded English strings and ensure difficultyNames exist
+	if (config.difficultyLabels) {
+		const isMoo = Boolean(game.settings?.get?.("wfrp4e", "homebrew")?.mooDifficulty);
+		if (config.difficultyModifiers?.["futile"] !== undefined || config.difficultyLabels?.["futile"] !== undefined) {
+			config.difficultyLabels["futile"] = game.i18n.localize(isMoo ? "DIFFICULTY.MooFutile" : "DIFFICULTY.Futile");
+			if (config.difficultyNames) {
+				config.difficultyNames["futile"] = game.i18n.localize("DIFFICULTYNAME.Futile");
+			}
+		}
+		if (config.difficultyModifiers?.["impossible"] !== undefined || config.difficultyLabels?.["impossible"] !== undefined) {
+			config.difficultyLabels["impossible"] = game.i18n.localize(isMoo ? "DIFFICULTY.MooImpossible" : "DIFFICULTY.Impossible");
+			if (config.difficultyNames) {
+				config.difficultyNames["impossible"] = game.i18n.localize("DIFFICULTYNAME.Impossible");
+			}
+		}
+	}
+
+	// 2. Symptoms & Symptom Effects from core and DLC modules
+	const SYMPTOM_DATA = {
+		delirium: {
+			name: "WFRP4E.Symptom.Delirium",
+			desc: "WFRP4E.SymptomDescriptions.Delirium",
+			treatment: "WFRP4E.SymptomTreatment.Delirium"
+		},
+		swelling: {
+			name: "WFRP4E.Symptom.Swelling",
+			desc: "WFRP4E.SymptomDescriptions.Swelling",
+			treatment: "WFRP4E.SymptomTreatment.Swelling"
+		},
+		gripes: {
+			name: "WFRP4E.Symptom.Gripes",
+			desc: "WFRP4E.SymptomDescriptions.Gripes",
+			treatment: "WFRP4E.SymptomTreatment.Gripes"
+		},
+		disorientation: {
+			name: "WFRP4E.Symptom.Disorientation",
+			desc: "WFRP4E.SymptomDescriptions.Disorientation",
+			treatment: "WFRP4E.SymptomTreatment.Disorientation"
+		},
+		organfailure: {
+			name: "WFRP4E.Symptom.OrganFailure",
+			desc: "WFRP4E.SymptomDescriptions.OrganFailure",
+			treatment: "WFRP4E.SymptomTreatment.OrganFailure"
+		},
+		parasitization: {
+			name: "WFRP4E.Symptom.Parasitization",
+			desc: "WFRP4E.SymptomDescriptions.Parasitization",
+			treatment: "WFRP4E.SymptomTreatment.Parasitization"
+		},
+		homicidalRaging: {
+			name: "WFRP4E.Symptom.HomicidalRaging",
+			desc: "WFRP4E.SymptomDescriptions.HomicidalRaging",
+			treatment: "WFRP4E.SymptomTreatment.HomicidalRaging"
+		}
+	};
+
+	if (config.symptoms) {
+		for (const [key, data] of Object.entries(SYMPTOM_DATA)) {
+			if (config.symptoms[key] !== undefined) {
+				config.symptoms[key] = game.i18n.localize(data.name);
+			}
+			if (config.symptomDescriptions && config.symptomDescriptions[key] !== undefined) {
+				const localizedDesc = game.i18n.localize(data.desc);
+				if (localizedDesc && localizedDesc !== data.desc) {
+					config.symptomDescriptions[key] = localizedDesc;
+				}
+			}
+			if (config.symptomTreatment && config.symptomTreatment[key] !== undefined) {
+				const localizedTreatment = game.i18n.localize(data.treatment);
+				if (localizedTreatment && localizedTreatment !== data.treatment) {
+					config.symptomTreatment[key] = localizedTreatment;
+				}
+			}
+		}
+	}
+
+	if (config.symptomEffects) {
+		for (const [key, data] of Object.entries(SYMPTOM_DATA)) {
+			if (config.symptomEffects[key]) {
+				config.symptomEffects[key].name = game.i18n.localize(data.name);
+			}
+		}
+	}
+
+	// 3. System Effects (system and modules)
+	const SYSTEM_EFFECT_NAMES = {
+		rattled: "EFFECT.Rattled",
+		besmirched: "EFFECT.Besmirched",
+		invisible: "EFFECT.Invisible",
+		blind: "EFFECT.Blind",
+	};
+
+	if (config.systemEffects) {
+		for (const [key, locKey] of Object.entries(SYSTEM_EFFECT_NAMES)) {
+			if (config.systemEffects[key]) {
+				config.systemEffects[key].name = game.i18n.localize(locKey);
+			}
+		}
+	}
+
+	// 4. Hit Location Tables
+	const HIT_LOC_TABLES = {
+		quadruped: "WFRP4E.hitLocationTables.quadruped",
+		sailingboat: "WFRP4E.hitLocationTables.sailingboat",
+		rowingboat: "WFRP4E.hitLocationTables.rowingboat",
+		"boat-with-oars-and-sails": "WFRP4E.hitLocationTables.boat-with-oars-and-sails",
+	};
+	if (config.hitLocationTables) {
+		for (const [key, locKey] of Object.entries(HIT_LOC_TABLES)) {
+			if (config.hitLocationTables[key] !== undefined) {
+				config.hitLocationTables[key] = game.i18n.localize(locKey);
+			}
+		}
+	}
+
+	// 5. Magic Lores & Lore Effects
+	if (config.magicLores) {
+		if (config.magicLores["dark"]) config.magicLores["dark"] = game.i18n.localize("WFRP4E.MagicLores.dark");
+		if (config.magicLores["greatMaw"]) config.magicLores["greatMaw"] = game.i18n.localize("WFRP4E.MagicLores.greatMaw");
+	}
+	if (config.loreEffects) {
+		if (config.loreEffects["tzeentch"]) config.loreEffects["tzeentch"].name = game.i18n.localize("WFRP4E.LoreEffects.Tzeentch");
+		if (config.loreEffects["dark"]) config.loreEffects["dark"].name = game.i18n.localize("WFRP4E.LoreEffects.Dark");
+		if (config.loreEffects["greatMaw"]) config.loreEffects["greatMaw"].name = game.i18n.localize("WFRP4E.LoreEffects.GreatMaw");
+	}
+
+	// 6. Generic localization pass on named objects
+	localizeNamedEntries(config.loreEffects);
+	localizeNamedEntries(config.symptomEffects);
+	localizeNamedEntries(config.systemEffects);
+	localizeNamedEntries(config.vehicleSystemEffects);
+}
+
 patchWarhammerScript();
 
 Hooks.on("i18nInit", () => {
@@ -722,6 +860,7 @@ Hooks.on("i18nInit", () => {
 	localizeNamedEntries(config.symptomEffects);
 
 	localizeSystemEffectsConfig();
+	localizeDynamicConfig();
 	patchWarhammerScript();
 	hookPrepareSystemItems();
 });
@@ -1635,6 +1774,108 @@ function sanitizeCareerTableResult(result) {
 	return result;
 }
 
+/**
+ * Plain label from a general table result field: "@UUID[...]{Label}" -> "Label", HTML stripped.
+ */
+function plainGeneralLabel(value) {
+	if (typeof value !== "string") return "";
+	const braceMatch = Array.from(value.matchAll(/\{([^}]+)\}/gm))[0]?.[1];
+	if (braceMatch) return braceMatch.trim();
+	const stripped = value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+	if (/^i\s+class=.*>$/i.test(stripped) || stripped.includes("fa-solid") || stripped.includes("fa-suitcase") || stripped.startsWith("<")) {
+		return "";
+	}
+	return stripped;
+}
+
+function generalNameFromTableResult(result) {
+	if (!result || typeof result !== "object") return "";
+	const data = result.object ?? {};
+	for (const value of [data.name, data.text, data.description]) {
+		const label = plainGeneralLabel(value);
+		if (label) return label;
+	}
+	const uuid = data.documentUuid || result.rollResult?.documentUuid || (data.documentCollection && data.documentId ? `Compendium.${data.documentCollection}.${data.documentId}` : null);
+	if (uuid && typeof fromUuidSync === "function") {
+		try {
+			const document = fromUuidSync(uuid, { strict: false });
+			if (document?.name) {
+				const label = plainGeneralLabel(document.name);
+				if (label) return label;
+			}
+		} catch (err) {}
+	}
+	for (const value of [result.name, result.text]) {
+		const label = plainGeneralLabel(value);
+		if (label) return label;
+	}
+	if (result.result) {
+		const extracted = game.wfrp4e?.utility?.extractLinkLabel?.(result.result);
+		const label = plainGeneralLabel(extracted);
+		if (label) return label;
+	}
+	return "";
+}
+
+function sanitizeGeneralTableResult(result, tableKey) {
+	if (!result || typeof result !== "object") return result;
+	const name = generalNameFromTableResult(result);
+	if (name) {
+		const type = tableKey?.toLowerCase()?.includes("talent") ? "talent" : undefined;
+		const display = game.wfrp4eCorePl?.names?.display?.(name, type) || name;
+		result.name = display;
+		result.text = display;
+	}
+	return result;
+}
+
+export function patchExtractLinkLabel() {
+	const Utility = game.wfrp4e?.utility || globalThis.WFRP_Utility;
+	if (!Utility || Utility._wfrp4eCorePlExtractLinkLabelPatched) return;
+
+	const origExtractLinkLabel = Utility.extractLinkLabel;
+	Utility.extractLinkLabel = function(link) {
+		if (!link || typeof link !== "string") return link;
+		try {
+			// 1. UUID link format with label: @UUID[...]{Label}
+			const braceMatch = Array.from(link.matchAll(/\{([^}]+)\}/gm))[0]?.[1];
+			if (braceMatch) return braceMatch.trim();
+
+			// 2. HTML anchor link format: <a ...><i ...></i>Label</a>
+			if (link.includes("<") && link.includes(">")) {
+				const stripped = link.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+				if (stripped && !stripped.includes("fa-solid") && !stripped.includes("fa-suitcase") && !stripped.startsWith("<")) {
+					return stripped;
+				}
+
+				// If stripped text is empty or only contained an icon, try resolving document name from UUID
+				const uuidMatch = link.match(/data-uuid="([^"]+)"/) || link.match(/@UUID\[([^\]]+)\]/);
+				if (uuidMatch && typeof fromUuidSync === "function") {
+					try {
+						const doc = fromUuidSync(uuidMatch[1], { strict: false });
+						if (doc?.name) return doc.name;
+					} catch (e) {}
+				}
+			}
+
+			// 3. Fall back to original method if no HTML/brace pattern matched or if it gave a valid non-HTML label
+			if (typeof origExtractLinkLabel === "function") {
+				const orig = origExtractLinkLabel.call(this, link);
+				if (orig && typeof orig === "string" && !orig.startsWith("<") && !orig.includes("fa-solid") && !orig.includes("fa-suitcase")) {
+					return orig;
+				}
+			}
+
+			const fallback = link.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+			return fallback || link;
+		} catch (e) {
+			return link;
+		}
+	};
+
+	Utility._wfrp4eCorePlExtractLinkLabelPatched = true;
+}
+
 function careerGroupKey(career) {
 	return normalizeCareerKey(career?.system?.careergroup?.value);
 }
@@ -1815,6 +2056,57 @@ function patchCareerStage(CareerStageClass) {
 	BaseClass.prototype._wfrp4eCorePlPatched = true;
 }
 
+function patchSkillsTalentsStage(SkillsTalentsStage) {
+	if (!SkillsTalentsStage || SkillsTalentsStage.prototype._wfrp4eCorePlPatched) return;
+
+	const cleanTalentName = (name) => {
+		if (typeof name !== "string") return name;
+		if (name.includes("<") || name.includes("fa-solid") || name.includes("fa-suitcase")) {
+			const stripped = name.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+			return stripped || "";
+		}
+		return name;
+	};
+
+	const origGetData = SkillsTalentsStage.prototype.getData;
+	SkillsTalentsStage.prototype.getData = async function() {
+		// Clean any corrupted talent names in random talents context
+		for (const table of Object.values(this.context?.speciesTalents?.randomTalents || {})) {
+			if (Array.isArray(table.talents)) {
+				table.talents = table.talents.map(t => {
+					const cleaned = cleanTalentName(t);
+					return cleaned || t;
+				});
+			}
+		}
+
+		const data = await origGetData.apply(this, arguments);
+
+		// Clean names in template data
+		if (data.talents?.random) {
+			for (const table of data.talents.random) {
+				if (Array.isArray(table.talents)) {
+					for (const talent of table.talents) {
+						if (talent && typeof talent.name === "string") {
+							const cleaned = cleanTalentName(talent.name);
+							if (cleaned) {
+								talent.name = cleaned;
+							} else {
+								talent.duplicate = true;
+								talent.name = game.i18n.localize("CHARGEN.RerollDuplicateTalent");
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return data;
+	};
+
+	SkillsTalentsStage.prototype._wfrp4eCorePlPatched = true;
+}
+
 function patchChargenStages() {
 	const CharGenClass = game.wfrp4e?.apps?.CharGenWfrp4e;
 	if (CharGenClass && !CharGenClass.prototype._wfrp4eCorePlPatched) {
@@ -1828,6 +2120,9 @@ function patchChargenStages() {
 			if (stage?.class && key === "career") {
 				patchCareerStage(stage.class);
 			}
+			if (stage?.class && (key === "skills-talents" || key === "skillstalents")) {
+				patchSkillsTalentsStage(stage.class);
+			}
 			return origAddStage.call(this, stage, index, stageData);
 		};
 
@@ -1839,6 +2134,9 @@ function patchChargenStages() {
 			if (stage && key === "career") {
 				patchCareerStage(stage);
 			}
+			if (stage && (key === "skills-talents" || key === "skillstalents")) {
+				patchSkillsTalentsStage(stage);
+			}
 			return origReplaceStage.call(this, key, stage);
 		};
 
@@ -1847,6 +2145,9 @@ function patchChargenStages() {
 
 	if (game.wfrp4e?.apps?.CareerStage) {
 		patchCareerStage(game.wfrp4e.apps.CareerStage);
+	}
+	if (game.wfrp4e?.apps?.SkillsTalentsStage) {
+		patchSkillsTalentsStage(game.wfrp4e.apps.SkillsTalentsStage);
 	}
 }
 
@@ -2007,6 +2308,8 @@ export function patchTableCompatibility() {
 			const result = await origRollTable.call(this, tableKey, options, resolvedCol);
 			if (result && ["career", "seafarer"].includes(tableKey?.toLowerCase())) {
 				sanitizeCareerTableResult(result);
+			} else if (result) {
+				sanitizeGeneralTableResult(result, tableKey);
 			}
 			return result;
 		};
@@ -2016,6 +2319,7 @@ export function patchTableCompatibility() {
 }
 
 function tryPatchComponents() {
+	patchExtractLinkLabel();
 	tryPatchSpeciesStage();
 	patchChargenStages();
 	patchCareerSelector();
@@ -2050,6 +2354,11 @@ Hooks.on("wfrp4e:chargen", async chargen => {
 	}
 	if (careerStage?.class) {
 		patchCareerStage(careerStage.class);
+	}
+
+	const skillsTalentsStage = chargen?.stages?.find(s => s.key === "skills-talents" || s.key === "skillstalents")?.class;
+	if (skillsTalentsStage) {
+		patchSkillsTalentsStage(skillsTalentsStage);
 	}
 });
 
@@ -2596,7 +2905,7 @@ function polishSettingsWindows(app, html) {
 		});
 		root.querySelectorAll(".notification.info").forEach(el => {
 			if (el.innerHTML.includes("In the future, this window will include") || el.innerHTML.includes("join the Discord")) {
-				el.innerHTML = "W przyszłości to okno będzie zawierać różne opcje do wyboru. Jeśli chcesz zaproponować nową opcję, dołącz do naszego Discorda!";
+				el.innerHTML = "W przyszłości to okno będzie zawierać różne opcje do wyboru. Jeśli chcesz zaproponować nową opcję, dołącz do głównego serwera Discord Warhammera!";
 			}
 		});
 	}
@@ -2768,11 +3077,14 @@ Hooks.once("ready", () => {
 	installSafeRandomizer();
 	ensureCompendiumTablesLoaded();
 	localizeSystemEffectsConfig();
+	localizeDynamicConfig();
 	patchWarhammerScript();
 });
+Hooks.on("ready", () => localizeDynamicConfig());
 
 game.wfrp4eCorePl = game.wfrp4eCorePl || {};
 game.wfrp4eCorePl.localizeScriptLabel = localizeScriptLabel;
 game.wfrp4eCorePl.localizeSystemEffectsConfig = localizeSystemEffectsConfig;
+game.wfrp4eCorePl.localizeDynamicConfig = localizeDynamicConfig;
 game.wfrp4eCorePl.patchWarhammerScript = patchWarhammerScript;
 
