@@ -352,7 +352,7 @@
         "Aptekarz"
       ],
       "trappings": [
-        "Licencja Gildii Aptekarzy",
+        "Licencja cechu/gildii (Aptekarzy)",
         "Narzędzia pracy (Aptekarza)"
       ]
     },
@@ -512,7 +512,7 @@
         "Tragarz"
       ],
       "trappings": [
-        "licencja Gildii",
+        "Licencja cechu/gildii",
         "Narzędzia pracy"
       ]
     },
@@ -625,7 +625,7 @@
       "trappings": [
         "Liberia dobrej jakości",
         "Lampa sztormowa",
-        "Pudełko na hubkę i krzesiwo",
+        "Hubka i krzesiwo",
         "Olej do lampy"
       ]
     },
@@ -738,7 +738,7 @@
       ],
       "trappings": [
         "Plecak",
-        "Narzędzia Pracy (Szkutnika)"
+        "Narzędzia pracy (Szkutnika)"
       ]
     },
     "Barge Master": {
@@ -923,7 +923,7 @@
         "Etykieta (Przestępcy)"
       ],
       "trappings": [
-        "Kule do chodzenia",
+        "Kule",
         "Miska"
       ]
     },
@@ -1036,7 +1036,7 @@
         "Bardzo Silny"
       ],
       "trappings": [
-        "Narzędzia Pracy (Cieśli)"
+        "Narzędzia pracy (Cieśli)"
       ]
     },
     "Boat-hand": {
@@ -1232,7 +1232,7 @@
         "Zwijane posłanie",
         "Broń ręczna",
         "Skórzany kaftan",
-        "Pudełko na hubkę i krzesiwo"
+        "Hubka i krzesiwo"
       ]
     },
     "Broker": {
@@ -1553,7 +1553,7 @@
         "Niewzruszony"
       ],
       "trappings": [
-        "Licencja Gildii",
+        "Licencja cechu/gildii",
         "Biblioteka (Inżyniera)",
         "Doskonałe narzędzia pracy (Inżyniera)",
         "Duży warsztat (Inżyniera)"
@@ -1696,7 +1696,7 @@
         "Czytanie/Pisanie"
       ],
       "trappings": [
-        "Zestaw do Charakteryzacji",
+        "Zestaw do charakteryzacji",
         "Wytrychy",
         "Liczne Sfałszowane Dokumenty"
       ]
@@ -2376,8 +2376,8 @@
         "Wyczucie Kierunku"
       ],
       "trappings": [
-        "Licencja Gildii Inżynierów",
-        "Narzędzia Pracy (Inżyniera)"
+        "Licencja cechu/gildii (Inżynierów)",
+        "Narzędzia pracy (Inżyniera)"
       ]
     },
     "Entertainer": {
@@ -2487,7 +2487,7 @@
       ],
       "trappings": [
         "Wybór map",
-        "Narzędzia Pracy (Kartografa)"
+        "Narzędzia pracy (Kartografa)"
       ]
     },
     "Exterminator": {
@@ -2628,7 +2628,7 @@
       ],
       "trappings": [
         "Monokl",
-        "Narzędzia Pracy (Grawera)",
+        "Narzędzia pracy (Grawera)",
         "Zestaw do pisania"
       ]
     },
@@ -2700,7 +2700,7 @@
         "Nieubłagany"
       ],
       "trappings": [
-        "Tabliczka",
+        "Afisz",
         "Symbol religijny",
         "Proca"
       ]
@@ -2840,7 +2840,7 @@
         "Odwrócenie Szans"
       ],
       "trappings": [
-        "Wielki topor",
+        "Wielki topór",
         "Biżuteria",
         "Głowa trolla"
       ]
@@ -3233,9 +3233,9 @@
         "Szósty Zmysł"
       ],
       "trappings": [
-        "Zestaw do Leczenia Zatruć",
+        "Zestaw na zatrucia",
         "Kataplazm leczniczy",
-        "Narzędzia Pracy (Zielarza)"
+        "Narzędzia pracy (Zielarza)"
       ]
     },
     "Herald": {
@@ -3264,7 +3264,7 @@
       "trappings": [
         "Skórzana kurta",
         "Liberia",
-        "Tuba na Zwoje"
+        "Tuba na zwoje"
       ]
     },
     "Herbalist": {
@@ -3299,7 +3299,7 @@
       "trappings": [
         "Broń ręczna (Sierp)",
         "Kataplazm leczniczy",
-        "Narzędzia Pracy (Zielarza)"
+        "Narzędzia pracy (Zielarza)"
       ]
     },
     "Herbwise": {
@@ -3365,7 +3365,7 @@
         "Doświadczony Wędrowiec ()"
       ],
       "trappings": [
-        "Buty",
+        "Wysokie buty",
         "Płaszcz",
         "Torba na ramię zawierająca wybór ziół"
       ]
@@ -3437,7 +3437,7 @@
         "Świece",
         "Kreda",
         "Lalka",
-        "Szpilki"
+        "Zapinki"
       ]
     },
     "High Priest": {
@@ -4096,7 +4096,7 @@
       ],
       "trappings": [
         "Szaty dworskie",
-        "licencja Gildii",
+        "Licencja cechu/gildii",
         "Zestaw do pisania"
       ]
     },
@@ -4490,7 +4490,7 @@
         "Zejście z Linii"
       ],
       "trappings": [
-        "Zestaw do Charakteryzacji",
+        "Zestaw do charakteryzacji",
         "Kryjówka",
         "Towarzyszący Biedak"
       ]
@@ -4720,7 +4720,7 @@
       "trappings": [
         "Wielka Broń (Dwuręczny Kilof)",
         "Hełm",
-        "Narzędzia Pracy (Inżyniera)"
+        "Narzędzia pracy (Inżyniera)"
       ]
     },
     "Master Pedlar": {
@@ -4939,7 +4939,7 @@
         "Tragarz"
       ],
       "trappings": [
-        "Szczotka do Podłogi"
+        "Szczotka do podłogi"
       ]
     },
     "Merchant": {
@@ -4973,7 +4973,7 @@
       ],
       "trappings": [
         "Łódź Rzeczna albo 2 Wozy",
-        "Licencja Gildii",
+        "Licencja cechu/gildii",
         "20 Złotych Koron"
       ]
     },
@@ -5196,7 +5196,7 @@
       "trappings": [
         "4 Służący domowi",
         "Dworski strój dobrej jakości",
-        "Dworski strój",
+        "Strój dworski",
         "Koń wierzchowy z rzędem albo powóz",
         "Dobry płaszcz albo lewak",
         "Biżuteria warta 50 Złotych Koron"
@@ -5336,7 +5336,7 @@
       "trappings": [
         "Księga (Religia)",
         "Relikwia",
-        "Narzędzia Pracy ()"
+        "Narzędzia pracy ()"
       ]
     },
     "Officer": {
@@ -5616,7 +5616,7 @@
         "Muł z jukami",
         "Towary Warte 2k10 Srebrnych Monet",
         "Wybór rondli i patelni",
-        "Narzędzia Pracy (Złotej Rączki)"
+        "Narzędzia pracy (Złotej Rączki)"
       ]
     },
     "Penitent": {
@@ -5687,8 +5687,8 @@
       ],
       "trappings": [
         "Księga (Medycyna)",
-        "Licencja Gildii",
-        "Narzędzia Pracy (Medycyna)"
+        "Licencja cechu/gildii",
+        "Narzędzia pracy (Medycyna)"
       ]
     },
     "Physician's Apprentice": {
@@ -6803,7 +6803,7 @@
       "trappings": [
         "Duży worek",
         "Chusta albo maska",
-        "Pudełko na hubkę i krzesiwo",
+        "Hubka i krzesiwo",
         "Lampa Sztormowa z Oliwą"
       ]
     },
@@ -6989,7 +6989,7 @@
         "Zejście z Linii"
       ],
       "trappings": [
-        "Tuba na Zwoje"
+        "Tuba na zwoje"
       ]
     },
     "Sage": {
@@ -7026,7 +7026,7 @@
         "Czarownica!"
       ],
       "trappings": [
-        "Narzędzia Pracy (Pisarza)"
+        "Narzędzia pracy (Pisarza)"
       ]
     },
     "Scholar": {
@@ -7087,7 +7087,7 @@
         "Czytanie/Pisanie"
       ],
       "trappings": [
-        "Dworski strój",
+        "Strój dworski",
         "Floret albo lusterko ręczne",
         "Biżuteria warta 3k10 Złotych Koron",
         "Osobisty Służący"
@@ -7237,7 +7237,7 @@
         "Odporność Psychiczna"
       ],
       "trappings": [
-        "Narzędzia Pracy (Astrologa)"
+        "Narzędzia pracy (Astrologa)"
       ]
     },
     "Seneschal": {
@@ -7605,7 +7605,7 @@
         "Urodzony Żeglarz"
       ],
       "trappings": [
-        "Zestaw do Charakteryzacji",
+        "Zestaw do charakteryzacji",
         "Mała Flota Łodzi Rzecznych"
       ]
     },
@@ -7754,7 +7754,7 @@
       "trappings": [
         "Informator",
         "Broń ręczna",
-        "Zestaw do Charakteryzacji",
+        "Zestaw do charakteryzacji",
         "Sieć Informatorów",
         "Teleskop"
       ]
@@ -7787,7 +7787,7 @@
         "Kaftan kolczy",
         "Koń wierzchowy z rzędem",
         "Tarcza",
-        "Narzędzia Pracy (Podkuwanie Koni)"
+        "Narzędzia pracy (Podkuwanie Koni)"
       ]
     },
     "Stevedore": {
@@ -7820,7 +7820,7 @@
         "Wytrwały"
       ],
       "trappings": [
-        "Licencja Gildii",
+        "Licencja cechu/gildii",
         "Skórzany kaftan",
         "Fajka i tytoń",
         "Czapka Tragarza"
@@ -7980,7 +7980,7 @@
         "Plecak",
         "2 komplety ubrań",
         "Talia kart",
-        "Zestaw kości"
+        "Kości do gry"
       ]
     },
     "Tax Collector": {
@@ -8041,7 +8041,7 @@
         "Cień"
       ],
       "trappings": [
-        "Narzędzia Pracy (Złodziei)",
+        "Narzędzia pracy (Złodziei)",
         "Lina"
       ]
     },
@@ -8309,7 +8309,7 @@
       "trappings": [
         "Liczydło",
         "Wóz z mułem",
-        "Płócienna Plandeka",
+        "Płócienna plandeka",
         "3k10 Srebrnych Szylingów"
       ]
     },
@@ -8382,7 +8382,7 @@
         "Zwijane posłanie",
         "Mapy",
         "Namiot",
-        "Narzędzia Pracy (Inżyniera)",
+        "Narzędzia pracy (Inżyniera)",
         "Zestaw do pisania"
       ]
     },
@@ -8557,7 +8557,7 @@
       "trappings": [
         "Skórzany kaftan",
         "Broń ręczna (Topór)",
-        "Narzędzia Pracy (Odpowiednie dla Rzemiosła)"
+        "Narzędzia pracy (Odpowiednie dla Rzemiosła)"
       ]
     },
     "Village Elder": {
@@ -9005,7 +9005,7 @@
         "Kostur",
         "Worek",
         "Wybór ziół",
-        "Narzędzia Pracy (Zielarza)"
+        "Narzędzia pracy (Zielarza)"
       ]
     },
     "Wizard": {
@@ -28666,7 +28666,7 @@
     },
     "Boots": {
       "id": "nrIcHcULt5fjRKbL",
-      "name": "Buty",
+      "name": "Wysokie buty",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.nrIcHcULt5fjRKbL"
     },
@@ -28841,7 +28841,7 @@
     },
     "Crutch": {
       "id": "t2CmR9kFUJr5yE5E",
-      "name": "Widły",
+      "name": "Kule",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.t2CmR9kFUJr5yE5E"
     },
@@ -29028,7 +29028,7 @@
     },
     "Flask of Spirits": {
       "id": "f6cvUapo8tQHp2OL",
-      "name": "Butelka spirytusu",
+      "name": "Flaszka mocnego alkoholu",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.f6cvUapo8tQHp2OL"
     },
@@ -29094,7 +29094,7 @@
     },
     "Guild License": {
       "id": "ZgpVhv100Kd9rsao",
-      "name": "Licencja Gildii",
+      "name": "Licencja cechu/gildii",
       "description": "<p>Licencje są zwykle drukowane na jednym arkuszu pergaminu, opatrzone oficjalną pieczęcią i podpisane przez mistrza lokalnej organizacji. Takich licencji nie można zakupić: są wręczane członkom gildii, zgodnie z tradycjami i prawami danej instytucji.</p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.ZgpVhv100Kd9rsao"
     },
@@ -29739,17 +29739,17 @@
     },
     "Plate Open Helm": {
       "id": "TvUKzvXjc2VChuTT",
-      "name": "Hełm płytowy (Otwarty)",
+      "name": "Hełm otwarty",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.TvUKzvXjc2VChuTT",
       "effects": {
         "YLns5DNubGbr27Lh": {
           "id": "YLns5DNubGbr27Lh",
-          "name": "Hełm płytowy (Otwarty)",
+          "name": "Hełm otwarty",
           "scriptData": [
             {
               "id": "YLns5DNubGbr27Lh",
-              "name": "Hełm płytowy (Otwarty)",
+              "name": "Hełm otwarty",
               "script": "[Script.xvGxwv7X0Vq3vNqb]",
               "activationScript": "[Script.9RFoasDcFnYZ1txR]",
               "hideScript": "[Script.h0DfPwUUOBjyAHMZ]"
@@ -29953,7 +29953,7 @@
     },
     "Saddle and Harness": {
       "id": "5TDwZGuGwX1QJWAg",
-      "name": "Uprząż i siodło",
+      "name": "Uprząż z siodłem",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.5TDwZGuGwX1QJWAg"
     },
@@ -30025,7 +30025,7 @@
     },
     "Shoes": {
       "id": "kCL3RKzIiGImZVZa",
-      "name": "Obuwie",
+      "name": "Buty",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.kCL3RKzIiGImZVZa"
     },
@@ -30212,7 +30212,7 @@
     },
     "Tweezers": {
       "id": "3OdiPr3vLqGiMeCB",
-      "name": "Pęseta",
+      "name": "Pinceta",
       "description": "<p></p>",
       "sourceId": "Compendium.wfrp4e-core.items.Item.3OdiPr3vLqGiMeCB"
     },

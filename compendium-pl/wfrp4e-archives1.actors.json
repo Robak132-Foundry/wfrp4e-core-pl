@@ -906,11 +906,11 @@
           "effects": {
             "YLns5DNubGbr27Lh": {
               "id": "YLns5DNubGbr27Lh",
-              "name": "Hełm płytowy (Otwarty)",
+              "name": "Hełm otwarty",
               "scriptData": [
                 {
                   "id": "YLns5DNubGbr27Lh",
-                  "name": "Hełm płytowy (Otwarty)",
+                  "name": "Hełm otwarty",
                   "script": "[Script.xvGxwv7X0Vq3vNqb]",
                   "activationScript": "[Script.9RFoasDcFnYZ1txR]",
                   "hideScript": "[Script.h0DfPwUUOBjyAHMZ]"
